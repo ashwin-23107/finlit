@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>Master Your Money with <span>FinLit</span></h1>
+  <p>Track expenses, complete savings challenges, and level up your financial skills — all in one place without needing JavaScript!</p>
+  <div class="hero-actions">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">📊 Go to Dashboard</a>
+    <a href="{{ url_for('quiz') }}" class="btn btn-accent btn-lg">❓ Take the Quiz</a>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section>
+  <div class="page-header" style="text-align:center;">
+    <h2>What You Can Do</h2>
+    <p>Everything you need to build better financial habits</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Track Expenses</h3>
+      <p>Log your daily spending by category and see where your money goes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Visual Dashboard</h3>
+      <p>View total summary of your income vs expenses securely stored in a database.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <h3>Savings Challenges</h3>
+      <p>Complete fun challenges, earn points, and unlock achievements.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">❓</div>
+      <h3>Financial Quiz</h3>
+      <p>Test your knowledge with quizzes on budgeting and finance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK START -->
+<section style="text-align:center; margin-top:48px;">
+  <h2>Ready to Start?</h2>
+  <a href="{{ url_for('expenses') }}" class="btn btn-primary btn-lg">💸 Start Tracking Expenses</a>
+</section>
+{% endblock %}

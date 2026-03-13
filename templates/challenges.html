@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🏆 Savings Challenges</h1>
+  <p>Complete challenges to earn points and level up your financial skills</p>
+</div>
+
+<!-- POINTS SUMMARY -->
+<div class="card" style="margin-bottom: 32px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+  <div class="card-body" style="text-align: center; padding: 32px 24px;">
+    <h2 style="font-size: 2rem; margin-bottom: 8px;">Your Total Points</h2>
+    <div style="font-size: 3.5rem; font-weight: 800; text-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+      ⭐ {{ points }}
+    </div>
+    <p style="opacity: 0.9; margin-top: 8px;">Keep completing challenges and quizzes to earn more!</p>
+  </div>
+</div>
+
+<!-- CHALLENGE CARDS -->
+<div class="grid grid-2">
+  {% for challenge in challenges %}
+  <div class="challenge-card {% if challenge.id in completed_challenges %}completed{% endif %}">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div class="challenge-icon">{{ challenge.icon }}</div>
+      {% if challenge.id in completed_challenges %}
+        <div class="challenge-badge-completed">✅ Done</div>
+      {% else %}
+        <div class="challenge-points">+{{ challenge.points }} pts</div>
+      {% endif %}
+    </div>
+    
+    <div>
+      <h3 class="challenge-title">{{ challenge.title }}</h3>
+      <p class="challenge-desc" style="margin-top: 8px;">{{ challenge.desc }}</p>
+    </div>
+    
+    <div style="margin-top: auto; padding-top: 16px;">
+      {% if challenge.id in completed_challenges %}
+        <button class="btn btn-secondary" style="width: 100%;" disabled>Completed</button>
+      {% else %}
+        <form action="{{ url_for('complete_challenge', challenge_id=challenge.id) }}" method="POST">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Mark as Complete</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

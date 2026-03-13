@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <h1>❓ Financial Literacy Quiz</h1>
+  <p>Test your knowledge and earn bonus points (10 pts per correct answer!)</p>
+</div>
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+  <div class="card-body">
+    <form action="{{ url_for('quiz_submit') }}" method="POST">
+      
+      {% for q in questions %}
+      <div class="quiz-progress" style="margin-bottom: 24px;">
+        <span class="quiz-number">Question {{ loop.index }} of {{ questions|length }}</span>
+        <h3 class="quiz-question">{{ q.question }}</h3>
+        
+        <div class="quiz-options" style="margin-top: 16px;">
+          {% for option in q.options %}
+          <label class="quiz-option" style="display: block; cursor: pointer;">
+            <input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}" required style="margin-right: 8px;">
+            {{ option }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <hr style="border: none; border-bottom: 1px solid var(--border); margin: 32px 0;">
+      {% endfor %}
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Submit Answers</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

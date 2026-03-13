@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+  <h1>📊 Dashboard</h1>
+  <p>Your financial overview at a glance</p>
+</div>
+
+<!-- STAT CARDS -->
+<div class="grid grid-2" style="margin-bottom: 32px;">
+  <div class="stat-card expense">
+    <div class="stat-icon">💸</div>
+    <div class="stat-info">
+      <span class="stat-label">Total Expenses</span>
+      <span class="stat-value">₹{{ "%.2f"|format(data.total_expenses) }}</span>
+    </div>
+  </div>
+  <div class="stat-card income">
+    <div class="stat-icon">💰</div>
+    <div class="stat-info">
+      <span class="stat-label">Balance Status</span>
+      <!-- We don't have income implemented yet, just showing static for aesthetics -->
+      <span class="stat-value">Requires Tracking</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT GRID -->
+<div class="grid grid-2">
+  
+  <!-- RECENT TRANSACTIONS -->
+  <div class="card">
+    <div class="card-header">
+      <h3>📋 Recent Transactions</h3>
+    </div>
+    <div class="card-body">
+      {% if data.recent_expenses %}
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for expense in data.recent_expenses %}
+                <tr>
+                  <td>{{ expense.date }}</td>
+                  <td>{{ expense.category }}</td>
+                  <td style="color: var(--danger); font-weight: 600;">₹{{ "%.2f"|format(expense.amount) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-light); text-align: center; padding: 20px 0;">No transactions yet.</p>
+        <div style="text-align: center;">
+          <a href="{{ url_for('expenses') }}" class="btn btn-primary btn-sm">Add Expense</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- BUDGET ADVISOR -->
+  <div class="card">
+    <div class="card-header">
+      <h3>💡 Budget Advisor</h3>
+    </div>
+    <div class="card-body">
+      {% if data.total_expenses > 50000 %}
+        <div class="tip-card" style="border-left-color: var(--danger); background: rgba(239, 83, 80, 0.08);">
+          <span class="tip-icon">⚠️</span> High spending alert! Try to cut back on unnecessary expenses this month.
+        </div>
+      {% else %}
+        <div class="tip-card">
+          <span class="tip-icon">✨</span> You're doing great! Keep tracking your expenses to build good financial habits.
+        </div>
+      {% endif %}
+      <div class="tip-card">
+        <span class="tip-icon">💡</span> Remember to save at least 20% of your income every month for emergencies.
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

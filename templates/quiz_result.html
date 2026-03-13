@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+  <div class="quiz-result">
+    <div class="score-circle">
+      <div class="score-num">{{ score }}/{{ total }}</div>
+      <div class="score-total">Correct</div>
+    </div>
+    
+    <h2>Quiz Completed!</h2>
+    <p>You earned a total of <strong style="color: var(--accent); font-size: 1.2rem;">⭐ {{ points_earned }} points</strong> for your correct answers.</p>
+    
+    <div style="margin-top: 32px; display: flex; gap: 16px; justify-content: center;">
+      <a href="{{ url_for('quiz') }}" class="btn btn-secondary">Try Again</a>
+      <a href="{{ url_for('challenges') }}" class="btn btn-primary">Go to Challenges</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
